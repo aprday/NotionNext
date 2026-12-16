@@ -100,10 +100,11 @@ const MyApp = ({ Component, pageProps }) => {
     (route.route === '/' ||
       route.route?.startsWith('/playbook') ||
       route.route?.startsWith('/orders'))
+  const shouldWrapClerk = Boolean(enableClerk && !isCustomCommercialShell)
 
   const content = (
     <AppErrorBoundary>
-      <GlobalContextProvider {...pageProps}>
+      <GlobalContextProvider {...pageProps} clerkEnabled={shouldWrapClerk}>
         {isCustomCommercialShell ? (
           <>
             <SEO {...pageProps} />
@@ -123,7 +124,7 @@ const MyApp = ({ Component, pageProps }) => {
   return (
     <>
       {showMatrixBar && !isCustomCommercialShell && <TanglyMatrixBar />}
-      {enableClerk ? (
+      {shouldWrapClerk ? (
         <ClerkProvider localization={zhCN}>{content}</ClerkProvider>
       ) : (
         content
